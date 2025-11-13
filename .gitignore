@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environment - EXCEPT docker/ folder (it's version-controlled)
+venv/
+env/
+ENV/
+# docker/ is intentionally NOT ignored
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Project specific
+*.log
+.env
+docker/*
+job/*
+resumes/*
+
+# Temporary files
+*.tmp
+*.bak

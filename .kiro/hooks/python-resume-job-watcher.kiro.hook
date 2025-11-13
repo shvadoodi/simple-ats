@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "name": "Python & Resume/Job Watcher",
+  "description": "Automatically captures all changes to Python files, resume files in the resumes folder, and job description files in the job folder",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "*.py",
+      "resumes/*",
+      "job/*"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Files have been modified in the Python code, resumes folder, or job folder. Please analyze the changes and provide a summary of what was modified, including any potential impacts on the ATS Resume Analyzer functionality or the resume/job description processing pipeline."
+  }
+}
