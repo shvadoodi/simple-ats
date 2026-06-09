@@ -1,91 +1,99 @@
 # ATS Resume Analyzer
 
-An AI-powered tool that analyzes resumes against job descriptions and provides ATS (Applicant Tracking System) scores.
+A command-line tool that uses Docker Model Runner and Gemma 3 to compare resumes with a job description.
 
 ## Features
 
-- Reads resumes from `.docx`, `.txt`, or `.pdf` files
- - Reads resumes from `.docx`, `.txt`, or `.pdf` files
- - Modular structure: file readers and analysis logic are split into `readers.py` and `analyses.py`
+- Reads job descriptions and resumes from `.txt`, `.docx`, and `.pdf` files
 - Analyzes multiple resumes against a job description
-- Provides ATS scores (0-100)
-- Identifies matching and missing skills
-- Offers improvement recommendations
-- Interactive chat mode for follow-up questions
+- Asks the model for an ATS score, matching skills, missing skills or keywords, and recommendations
+- Opens an interactive, stateless career-advice chat after the resume analyses
+
+> [!NOTE]
+> PDF extraction only works for PDFs containing embedded text. Scanned image PDFs require OCR before this tool can read them.
 
 ## Setup
 
-### Step 1: Docker Desktop Setup
+### 1. Enable Docker Model Runner
 
-**IMPORTANT:** This application requires Docker Desktop with AI capabilities.
+Install a version of Docker Desktop that supports [Docker Model Runner](https://docs.docker.com/ai/model-runner/), then:
 
-1. **Update Docker Desktop** to the latest version that supports AI features
-2. **Install the AI model locally:**
-   - Open Docker Desktop
-   - Navigate to the AI/ML or Models section
-   - Search for and pull the model: `ai/gemma3:latest`
-   - Wait for the download to complete
-3. **Start the model** and verify it's running on `http://localhost:12434`
+1. In Docker Desktop, open **Settings > AI**.
+2. Enable **Docker Model Runner** and **host-side TCP support**.
+3. Pull the model:
 
-### Step 2: Python Environment
-
-1. Activate the Python virtual environment:
    ```bash
-   docker\Scripts\activate.bat
+   docker model pull ai/gemma3:latest
    ```
 
-2. Install required dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+Docker Model Runner loads the pulled model on demand. The application connects to its OpenAI-compatible API at `http://localhost:12434/engines/v1`.
 
-### Step 3: Run the Application
+### 2. Create a Python Environment
 
-Once Docker Desktop is updated, the model is installed and running, you can proceed to use the application.
+Python 3.10 or newer is recommended.
+
+```bash
+python -m venv .venv
+```
+
+Activate it:
+
+```powershell
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+```
+
+```bash
+# macOS or Linux
+source .venv/bin/activate
+```
+
+Install the dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
 
 ## Usage
 
-1. Place your job description file in the `job/` folder (supports `.txt`, `.docx`, or `.pdf`)
-2. Place resume files in the `resumes/` folder (supports `.txt`, `.docx`, or `.pdf`)
-3. Run the analyzer:
-   ```bash
-   python docker.py
-   ```
+Create the input folders if they do not exist:
 
-The script will:
-- Automatically read the job description
-- Analyze each resume found in the resumes folder
-- Display ATS scores and recommendations
-- Enter interactive chat mode for questions
+```powershell
+# Windows PowerShell
+New-Item -ItemType Directory -Force job, resumes
+```
+
+```bash
+# macOS or Linux
+mkdir -p job resumes
+```
+
+Place at least one job description in `job/` and one or more resumes in `resumes/`, then run:
+
+```bash
+python docker.py
+```
+
+The script reads the first supported file it finds in `job/`, analyzes every supported file in `resumes/`, prints the model responses, and then starts interactive chat. Type `exit` to quit.
+
+The interactive chat does not retain the job description, resume analyses, or previous chat messages as context.
 
 ## Folder Structure
 
-```
-/
-├── docker.py          # Main ATS analyzer script
-├── readers.py         # Helpers to read .docx, .pdf, and .txt files
-├── analyses.py        # Resume analysis logic (calls the AI client)
-├── resumes/           # Place resume files here
-├── job/               # Place job description here
-└── docker/            # Python virtual environment
+```text
+.
+|-- docker.py          # CLI entry point and Docker Model Runner client
+|-- readers.py         # .txt, .docx, and .pdf text extraction
+|-- analyses.py        # Resume analysis prompt and API call
+|-- requirements.txt   # Python dependencies
+|-- job/               # Runtime input; create locally
+`-- resumes/           # Runtime input; create locally
 ```
 
 ## Requirements
 
-### System Requirements
-- Docker Desktop with AI features enabled
-- Gemma3 model (`ai/gemma3:latest`) installed locally
-- Python 3.10
+- Docker Desktop with Docker Model Runner and host-side TCP support enabled
+- The `ai/gemma3:latest` model pulled locally
+- Python 3.10 or newer
 
-### Python Dependencies
-- openai
-- python-docx
-- PyPDF2
-- httpx
-- tqdm
-- distro
-
-All Python dependencies are listed in `requirements.txt` and can be installed with:
-```bash
-pip install -r requirements.txt
-```
+Python package dependencies are listed in `requirements.txt`.
