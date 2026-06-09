@@ -4,6 +4,7 @@ __pycache__/
 *$py.class
 *.so
 .Python
+.kiro/
 
 # Virtual Environment - EXCEPT docker/ folder (it's version-controlled)
 venv/
