@@ -5,6 +5,8 @@ An AI-powered tool that analyzes resumes against job descriptions and provides A
 ## Features
 
 - Reads resumes from `.docx`, `.txt`, or `.pdf` files
+ - Reads resumes from `.docx`, `.txt`, or `.pdf` files
+ - Modular structure: file readers and analysis logic are split into `readers.py` and `analyses.py`
 - Analyzes multiple resumes against a job description
 - Provides ATS scores (0-100)
 - Identifies matching and missing skills
@@ -61,6 +63,8 @@ The script will:
 ```
 /
 ├── docker.py          # Main ATS analyzer script
+├── readers.py         # Helpers to read .docx, .pdf, and .txt files
+├── analyses.py        # Resume analysis logic (calls the AI client)
 ├── resumes/           # Place resume files here
 ├── job/               # Place job description here
 └── docker/            # Python virtual environment
