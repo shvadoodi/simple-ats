@@ -1,8 +1,8 @@
 import openai
 import os
 from pathlib import Path
-from docx import Document
-import PyPDF2
+from readers import read_docx, read_pdf, read_text_file
+from analyses import analyze_resume
 
 base_url = "http://localhost:12434/engines/v1"
 
@@ -10,25 +10,6 @@ client = openai.OpenAI(
     base_url=base_url,
     api_key="docker"
 )
-
-def read_docx(file_path):
-    """Read text content from a .docx file."""
-    doc = Document(file_path)
-    return "\n".join([paragraph.text for paragraph in doc.paragraphs])
-
-def read_pdf(file_path):
-    """Read text content from a .pdf file."""
-    text = []
-    with open(file_path, 'rb') as f:
-        pdf_reader = PyPDF2.PdfReader(f)
-        for page in pdf_reader.pages:
-            text.append(page.extract_text())
-    return "\n".join(text)
-
-def read_text_file(file_path):
-    """Read content from a text file."""
-    with open(file_path, 'r', encoding='utf-8') as f:
-        return f.read()
 
 def get_job_description():
     """Read job description from the job folder."""
@@ -115,7 +96,7 @@ def main():
     # Analyze each resume
     for resume_file in resume_files:
         try:
-            analysis = analyze_resume(resume_file, job_description)
+            analysis = analyze_resume(client, resume_file, job_description)
             print(f"\n{'='*60}")
             print(f"Analysis for: {resume_file.name}")
             print('='*60)

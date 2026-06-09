@@ -13,16 +13,19 @@ An AI-powered tool that analyzes resumes against job descriptions and provides A
 
 ## Setup
 
-### Prerequisites
+### Step 1: Docker Desktop Setup
 
-1. **Install Docker Desktop** and enable the AI features
-2. **Pull the Gemma3 model** locally in Docker Desktop:
+**IMPORTANT:** This application requires Docker Desktop with AI capabilities.
+
+1. **Update Docker Desktop** to the latest version that supports AI features
+2. **Install the AI model locally:**
    - Open Docker Desktop
-   - Navigate to the AI/ML section
-   - Pull the `ai/gemma3:latest` model
-   - Ensure the model is running on `http://localhost:12434`
+   - Navigate to the AI/ML or Models section
+   - Search for and pull the model: `ai/gemma3:latest`
+   - Wait for the download to complete
+3. **Start the model** and verify it's running on `http://localhost:12434`
 
-### Python Environment
+### Step 2: Python Environment
 
 1. Activate the Python virtual environment:
    ```bash
@@ -33,6 +36,10 @@ An AI-powered tool that analyzes resumes against job descriptions and provides A
    ```bash
    pip install -r requirements.txt
    ```
+
+### Step 3: Run the Application
+
+Once Docker Desktop is updated, the model is installed and running, you can proceed to use the application.
 
 ## Usage
 
